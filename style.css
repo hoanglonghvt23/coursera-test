@@ -1,0 +1,83 @@
+/* ====== Skip link: chỉ hiển thị khi focus ====== */
+/* ====== Box model cho tất cả ảnh: border, padding, border-radius ====== */
+img {
+    display: block;
+    /* tránh khoảng trắng dưới ảnh */
+    border: 6px solid #ffffff;
+    padding: 4px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ====== Grid cho gallery ====== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 cột */
+    gap: 18px;
+    margin: 18px 0;
+}
+
+.gallery-grid div img {
+    width: 100%;
+    /* ảnh chiếm 100% ô */
+    transition: transform 300ms ease;
+    /* để hover mượt */
+}
+
+/* hover: phóng to ảnh trong gallery */
+.gallery-grid div img:hover {
+    transform: scale(1.04);
+}
+
+
+/* nth-child: cho các ô lẻ khác border-radius */
+.gallery-grid div:nth-child(odd) img {
+    border-radius: 28px;
+    /* mọi ô lẻ sẽ có góc bo lớn hơn */
+}
+
+
+/* ====== Grid cho parks (ví dụ khác) ====== */
+.park-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* 2 cột */
+    gap: 16px;
+    margin: 14px 0;
+}
+
+.park img {
+    width: 100%;
+}
+
+
+/* ====== Flex ví dụ ở trang index (features) ====== */
+.flex {
+    display: flex;
+    flex-wrap: wrap;
+    /* nếu nhỏ màn hình sẽ xuống dòng */
+    gap: 12px;
+    justify-content: space-around;
+}
+
+.feature-item {
+    width: 200px;
+    text-align: center;
+}
+
+.feature-item img {
+    width: 90px;
+}
+
+
+/* ====== Footer thô */
+footer {
+    margin-top: 40px;
+    padding: 12px;
+    text-align: center;
+    color: #555;
+}
